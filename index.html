@@ -29,12 +29,14 @@
     <meta name="twitter:image" content="https://rei-ashine.github.io/ds-app/favicon.svg" />
 
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; font-src 'self'; frame-src https://www.googletagmanager.com; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com;" />
+    <meta name="theme-color" content="#f9fafb" />
     <script>
       (function() {
         try {
           var theme = localStorage.getItem('dsExamTheme');
           if (theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
             document.documentElement.classList.add('dark');
+            document.querySelector('meta[name="theme-color"]').setAttribute('content', '#101828');
           } else {
             document.documentElement.classList.remove('dark');
           }
@@ -45,7 +47,7 @@
       /* JS 実行前に表示する静的コンテンツ用。アプリ本体（Tailwind の gray-50 / gray-900）の配色に合わせる */
       .static-intro { min-height: 100vh; box-sizing: border-box; padding: 1rem; background: #f9fafb; color: #111827; font-family: sans-serif; }
       .static-intro > div { max-width: 48rem; margin: 0 auto; }
-      .dark .static-intro { background: #111827; color: #fff; }
+      .dark .static-intro { background: #101828; color: #fff; }
     </style>
     <title>DS検定 対策アプリ</title>
   </head>
