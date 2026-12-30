@@ -149,7 +149,7 @@ export default function DSExamStudyApp() {
     }
 
     return (
-      <div className="max-w-4xl mx-auto relative z-10">
+      <div className="w-full max-w-4xl mx-auto relative z-10">
         <div className="rounded-2xl shadow-2xl p-6 mb-6 bg-white/85 dark:bg-gray-800/85 backdrop-blur-lg border border-white/20 dark:border-gray-700/50 transition-all duration-300">
           <Header isDarkMode={isDarkMode} toggleDarkMode={toggleDarkMode} />
           <ModeSelector 

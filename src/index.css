@@ -1,3 +1,19 @@
 @import "tailwindcss";
 
 @variant dark (&:where(.dark, .dark *));
+
+/* ページ自体の背景色。Safari のステータスバー周辺や、スクロールの端を越えて引いたときに見える部分にも使われる */
+@layer base {
+  html {
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  html,
+  body {
+    @apply bg-gray-50 dark:bg-gray-900;
+  }
+}
