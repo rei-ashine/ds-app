@@ -100,12 +100,18 @@ describe('QuestionCard Component', () => {
     expect(screen.getByRole('button', { name: /結果を見る/i })).toBeInTheDocument();
   });
 
-  it('applies fixed height layout classes (md:h-[480px] overflow-hidden) to prevent layout shift', () => {
+  it('reserves a minimum height but grows with its content so that nothing is cut off', () => {
     const { container } = render(<QuestionCard {...defaultProps} />);
     const cardDiv = container.firstChild as HTMLElement;
 
-    expect(cardDiv.className).toContain('md:h-[480px]');
-    expect(cardDiv.className).toContain('overflow-hidden');
+    expect(cardDiv.className).toContain('md:min-h-[536px]');
+    expect(cardDiv.className).not.toMatch(/(^|[\s:])h-\[/);
     expect(cardDiv.className).toContain('flex flex-col justify-between');
+  });
+
+  it('shows the whole question text without truncation', () => {
+    render(<QuestionCard {...defaultProps} />);
+
+    expect(screen.getByRole('heading', { level: 3 }).className).not.toMatch(/line-clamp|truncate/);
   });
 });
