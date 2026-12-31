@@ -56,10 +56,13 @@ export function useHashView() {
       if (window.location.hash) {
         window.history.pushState(null, '', `${window.location.pathname}${window.location.search}`);
       }
-      setActiveView('home');
     } else {
       window.location.hash = VIEW_META[view].hash;
     }
+    // hashchange を待たずに切り替え、前の画面のスクロール位置を引き継がずに先頭から表示する。
+    // ブラウザの「戻る」「進む」はここを通らず、ブラウザが元の位置を復元する
+    setActiveView(view);
+    window.scrollTo(0, 0);
   }, []);
 
   return { activeView, navigate };
