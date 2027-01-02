@@ -25,13 +25,13 @@ export const QuestionCard = memo(({
   const isAnswerCorrect = selectedAnswer === correctIndex;
 
   return (
-    <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md p-6 transition-all duration-300 min-h-[460px] md:h-[480px] flex flex-col justify-between mb-6 overflow-hidden">
+    <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md p-6 transition-all duration-300 min-h-[460px] md:min-h-[536px] flex flex-col justify-between mb-6 overflow-hidden">
       <div className="flex-1 flex flex-col justify-start">
         <div className="mb-4 min-h-[60px] flex flex-col justify-center">
           <span className="inline-block px-3 py-1 bg-blue-100 dark:bg-blue-900 dark:bg-opacity-40 text-blue-800 dark:text-blue-300 rounded-full text-xs font-semibold w-max mb-1.5 transition-colors">
             {currentQuestionData.category}
           </span>
-          <h3 className="text-base md:text-lg font-bold text-gray-900 dark:text-white transition-colors leading-snug line-clamp-2">
+          <h3 className="text-base md:text-lg font-bold text-gray-900 dark:text-white transition-colors leading-snug">
             {currentQuestionData.question}
           </h3>
         </div>

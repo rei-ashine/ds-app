@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach, afterEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { renderHook, act, waitFor } from '@testing-library/react';
 import { useHashView, viewFromHash } from '../useHashView';
 
@@ -18,6 +18,7 @@ describe('useHashView', () => {
   beforeEach(() => {
     window.history.replaceState(null, '', '/ds-app/');
     window.dataLayer = [];
+    vi.mocked(window.scrollTo).mockClear();
   });
 
   afterEach(() => {
@@ -75,5 +76,40 @@ describe('useHashView', () => {
     });
 
     await waitFor(() => expect(result.current.activeView).toBe('terms'));
+  });
+
+  it('opens the next screen at the top when navigating inside the app', () => {
+    const { result } = renderHook(() => useHashView());
+    expect(window.scrollTo).not.toHaveBeenCalled();
+
+    act(() => result.current.navigate('terms'));
+    expect(result.current.activeView).toBe('terms');
+    expect(window.scrollTo).toHaveBeenLastCalledWith(0, 0);
+
+    act(() => result.current.navigate('home'));
+    expect(window.scrollTo).toHaveBeenCalledTimes(2);
+  });
+
+  it('records one page_view per navigation', async () => {
+    const { result } = renderHook(() => useHashView());
+    const onHashChange = vi.fn();
+    window.addEventListener('hashchange', onHashChange);
+
+    act(() => result.current.navigate('terms'));
+    await waitFor(() => expect(onHashChange).toHaveBeenCalled());
+    window.removeEventListener('hashchange', onHashChange);
+
+    expect(window.dataLayer).toHaveLength(2);
+  });
+
+  it('leaves the scroll position to the browser on history moves', async () => {
+    const { result } = renderHook(() => useHashView());
+    act(() => result.current.navigate('terms'));
+    vi.mocked(window.scrollTo).mockClear();
+
+    act(() => window.history.back());
+
+    await waitFor(() => expect(result.current.activeView).toBe('home'));
+    expect(window.scrollTo).not.toHaveBeenCalled();
   });
 });

@@ -30,3 +30,6 @@ Object.defineProperty(window, 'matchMedia', {
     dispatchEvent: vi.fn(),
   })),
 })
+
+// jsdom は window.scrollTo を実装していない
+Object.defineProperty(window, 'scrollTo', { writable: true, value: vi.fn() })

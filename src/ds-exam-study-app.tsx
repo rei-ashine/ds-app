@@ -1,4 +1,4 @@
-import { useState, useCallback, useRef, useEffect } from 'react';
+import { useState, useCallback, useRef, useEffect, useLayoutEffect } from 'react';
 import { StudyMode, Category } from './types';
 import { useAnsweredQuestions, useTheme } from './hooks/useLocalStorage';
 import { useCategoryStats } from './hooks/useCategoryStats';
@@ -85,6 +85,14 @@ export default function DSExamStudyApp() {
     setShowStats(false);
     setQuizSessionId(prev => prev + 1);
   }, []);
+
+  // クイズと結果画面が切り替わったら先頭から表示する（初回表示ではブラウザの復元に任せる）
+  const prevShowStatsRef = useRef(showStats);
+  useLayoutEffect(() => {
+    if (prevShowStatsRef.current === showStats) return;
+    prevShowStatsRef.current = showStats;
+    window.scrollTo(0, 0);
+  }, [showStats]);
 
   const quizProgressRef = useRef({ currentQuestion, selectedAnswer });
   useEffect(() => {
